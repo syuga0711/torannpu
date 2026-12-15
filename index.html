@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>トランプ ペア記録ツール</title>
+  <meta name="claude:search" content="トランプゲームの補助ツール。プレイヤー数を選び、手番の人が作ったカード2枚のペアを記録し、過去とまったく同じペア（順番は問わない）が出たら -1 を表示する。記録はあとから編集・削除できる。4ラウンド制で、ペアの記録はゲームを通して引き継ぎ、-1 はラウンドごとにリセットし、最後に全ラウンドの結果表を表示する。緑のテーブル風の背景に白いカードが並ぶ、スマホ向けの記録・判定アプリ。">
+  <meta name="description" content="トランプの2枚1組を記録し、同じペアが出たら -1 を表示する補助ツール">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="title">
+        <h1>ペア記録</h1>
+        <span class="round-badge" id="round-badge">ラウンド 1 / 4</span>
+      </div>
+      <label class="players-select">
+        人数
+        <select id="player-count"></select>
+      </label>
+    </header>
+
+    <section class="game-over" id="game-over" hidden>
+      <h2>ゲームが終了しました</h2>
+      <p class="game-over-sub">全ラウンドの -1 の記録</p>
+      <div class="scroll" id="final-table"></div>
+      <button type="button" id="new-game" class="btn btn-main">新しいゲームを始める</button>
+    </section>
+
+    <div id="play">
+    <section class="turn" aria-label="ペアを作った人">
+      <p class="turn-label" id="turn-label">P1 の番</p>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <p class="edit-banner" id="edit-banner" hidden></p>
+
+    <section class="slots" aria-label="記録する2枚">
+      <button type="button" class="slot is-active" data-slot="0" aria-label="1枚目">
+        <span class="slot-label">1枚目</span>
+        <span class="slot-card" id="slot-0">？</span>
+      </button>
+      <button type="button" class="slot" data-slot="1" aria-label="2枚目">
+        <span class="slot-label">2枚目</span>
+        <span class="slot-card" id="slot-1">？</span>
+      </button>
+    </section>
+
+    <section class="picker" aria-label="カードを選ぶ">
+      <h2 class="picker-title">スート</h2>
+      <div class="suits" id="suits"></div>
+      <h2 class="picker-title">数字</h2>
+      <div class="ranks" id="ranks"></div>
+    </section>
+
+    <div class="actions" id="actions">
+      <button type="button" id="clear" class="btn btn-sub">選び直す</button>
+      <button type="button" id="delete" class="btn btn-danger" hidden>削除</button>
+      <button type="button" id="submit" class="btn btn-main" disabled>決定</button>
+    </div>
+
+    <p id="result" class="result" aria-live="assertive"></p>
+
+    <button type="button" id="end-round" class="btn btn-round">ラウンド 1 を終了</button>
+
+    <section class="history" aria-label="記録">
+      <div class="history-head">
+        <h2>記録 <span id="count">0</span>件</h2>
+        <div class="history-actions">
+          <button type="button" id="undo" class="btn-text">1つ戻す</button>
+          <button type="button" id="reset" class="btn-text danger">このラウンドを消去</button>
+        </div>
+      </div>
+      <p class="hint">記録をタップすると編集できます</p>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+
+    <section class="rounds" id="rounds" hidden>
+      <h2>これまでのラウンド</h2>
+      <div class="scroll" id="rounds-table"></div>
+    </section>
+    </div>
+  </main>
+
+  <div class="modal" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-box">
+      <p class="modal-title" id="confirm-title">ラウンド 1 を終了しますか？</p>
+      <p class="modal-text" id="confirm-text"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-no" class="btn btn-sub">キャンセル</button>
+        <button type="button" id="confirm-yes" class="btn btn-main">終了する</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
